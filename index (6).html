@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roja Beauty Parlour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #392d2b;
+      --muted: #6a5a5c;
+      --primary: #894c58;
+      --primary-dark: #6f3a45;
+      --border: #e6e2df;
+      --bg: #fdf9f7;
+      --card: #ffffff;
+      --error: #a12b2b;
+      --ok: #2d7a4a;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1232px, 92%); margin: 0 auto; }
+    section { padding: 80px 0; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 48px; }
+    h2 { font-size: 36px; }
+    h3 { font-size: 20px; }
+    .muted { color: var(--muted); }
+    .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); font-weight: 600; }
+
+    /* Buttons */
+    .btn { display: inline-block; background: var(--primary); color: #fff; border: 0; padding: 12px 24px; border-radius: 8px; font: 500 15px 'Poppins', sans-serif; cursor: pointer; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+    .brand { font-weight: 700; font-size: 20px; color: var(--primary); }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 15px; }
+    .nav-links a:hover { color: var(--primary); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--ink); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 80px 0; }
+    .hero p { margin-top: 20px; font-size: 17px; color: var(--muted); }
+    .hero-actions { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
+    .hero-visual, .img-box { border-radius: var(--radius); background: linear-gradient(135deg, #e9d5cf, #f5ebe6 60%, #d9bfb5); min-height: 420px; display: flex; align-items: flex-end; padding: 20px; color: var(--muted); font-size: 13px; }
+
+    /* Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .card-body { padding: 24px; flex: 1; }
+    .card-body p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 22px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .price { color: var(--primary); font-weight: 600; }
+    .service-img { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #efe2dc, #d8bfb6); display: flex; align-items: flex-end; padding: 12px; font-size: 12px; color: var(--muted); }
+    .section-head { margin-bottom: 40px; }
+    .section-head p { color: var(--muted); margin-top: 12px; max-width: 680px; }
+    .alt { background: #fff; }
+
+    /* Bridal highlight */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .split p { color: var(--muted); margin-top: 16px; }
+
+    /* Testimonials */
+    .quote { padding: 28px; }
+    .quote p { font-style: italic; color: var(--muted); }
+    .quote strong { display: block; margin-top: 16px; font-style: normal; color: var(--ink); }
+
+    /* Services tabs placeholder & page */
+    .page-title { padding: 70px 0 20px; }
+
+    /* Booking */
+    .booking-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .service-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .service-option { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; }
+    .service-option input { accent-color: var(--primary); }
+    .service-option.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(137,76,88,.15); }
+    .thumb { width: 64px; height: 64px; border-radius: 10px; background: linear-gradient(135deg, #efe2dc, #d8bfb6); flex-shrink: 0; }
+    .service-option strong { font-size: 14px; display: block; }
+    .service-option small { color: var(--muted); font-size: 12px; display: block; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 14px; font-weight: 500; }
+    .field input, .field select { font: 400 15px 'Poppins', sans-serif; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); }
+    .field input:focus, .field select:focus { outline: 2px solid rgba(137,76,88,.35); border-color: var(--primary); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .notice { margin-top: 14px; font-size: 14px; min-height: 22px; }
+    .notice.error { color: var(--error); }
+    .notice.ok { color: var(--ok); }
+    .steps { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .steps span { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); background: #fff; }
+    .steps span.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hidden { display: none !important; }
+
+    /* Contact / footer */
+    footer { background: var(--ink); color: #f1e9e6; padding: 56px 0 24px; }
+    footer .grid-3 { gap: 40px; }
+    footer h3 { font-size: 16px; margin-bottom: 14px; color: #fff; }
+    footer ul { list-style: none; font-size: 14px; }
+    footer li { margin-bottom: 8px; color: #d8cdc9; }
+    footer li a:hover { color: #fff; }
+    .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid #54473f; font-size: 13px; color: #bfb3af; text-align: center; }
+
+    /* Owner dashboard */
+    #owner-section { display: none; }
+    body.owner-mode #owner-section { display: block; }
+    body.owner-mode .public { display: none; }
+    .owner-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: #fff; cursor: pointer; font: 400 13px 'Poppins', sans-serif; color: var(--ink); }
+    .filters button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 980px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #faf6f4; font-weight: 600; font-size: 13px; }
+    td select { font: 400 13px 'Poppins', sans-serif; padding: 6px; border-radius: 6px; border: 1px solid var(--border); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .stat strong { font-size: 26px; color: var(--primary); display: block; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .login-box { max-width: 420px; margin: 40px auto; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px 4%; border-bottom: 1px solid var(--border); gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav .cta-desktop { display: none; }
+      .hero, .split, .booking-layout { grid-template-columns: 1fr; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      section { padding: 56px 0; }
+      .hero-visual, .img-box { min-height: 300px; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-4, .service-picker, .field-row { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== PUBLIC SITE ===================== -->
+<header class="public">
+  <div class="container nav">
+    <a href="#home" class="brand">Roja Beauty Parlour</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Our Services</a></li>
+      <li><a href="#booking">Book Appointment</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <a href="#booking" class="btn cta-desktop">Book Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
+
+<main class="public">
+
+  <!-- Hero -->
+  <section id="home" style="padding-top:0; padding-bottom:0;">
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">Welcome to Roja Beauty Parlour</div>
+        <h1 style="margin-top:12px;">Discover Your Beauty, Embrace Your Confidence</h1>
+        <p>Experience exceptional beauty and personal care services at Roja Beauty Parlour. Let our experts bring out the best version of you.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn">Book an Appointment</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+        <p class="muted" style="margin-top:18px; font-size:14px;">Book any service online for free. No payment needed.</p>
+      </div>
+      <div class="hero-visual">Roja Beauty Parlour luxury salon interior with warm ivory and dusty rose accents</div>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="alt">
+    <div class="container split">
+      <div class="img-box" style="min-height:380px;">Serene botanical facial treatment at Roja Beauty Parlour</div>
+      <div>
+        <h2>Welcome to Roja Beauty Parlour</h2>
+        <p>At Roja Beauty Parlour, we believe every woman deserves to feel beautiful and confident. Discover personalized beauty treatments, expert care, and a relaxing experience designed just for you.</p>
+        <a href="#services" class="btn" style="margin-top:24px;">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Choose Us</h2>
+        <p>Professional care, personal attention, and a simple online booking experience.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="card-body"><h3>Professional Beauty Care</h3><p>Hygienic tools, gentle formulations, and attentive treatments tailored for skin and hair.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Personalized Services</h3><p>Every consultation adapts to your hair texture, skin tone, and occasion.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Comfortable Experience</h3><p>Relax in a serene, welcoming parlour designed for unhurried personal care.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Easy Online Booking</h3><p>Pick your service, select a date and time, and submit your booking for free.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Services -->
+  <section id="featured" class="alt">
+    <div class="container">
+      <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Our Services</div>
+          <h2 style="margin-top:8px;">Popular Services</h2>
+        </div>
+        <a href="#services" class="btn btn-outline">View all services</a>
+      </div>
+      <div class="grid-3" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- Bridal highlight -->
+  <section>
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Bridal Studio</div>
+        <h2 style="margin-top:8px;">Your Special Day Deserves Extraordinary Beauty</h2>
+        <p>Celebrate your special moments with beautiful bridal makeup designed to complement your personality and style. Each bridal reservation receives dedicated studio focus with a two-hour scheduling buffer so your preparation stays calm and unhurried.</p>
+        <a href="#booking" class="btn" style="margin-top:24px;">Book Bridal Makeup</a>
+      </div>
+      <div class="img-box" style="min-height:420px;">Indian bride with radiant bridal makeup at Roja Beauty Parlour</div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Our Clients Say</h2>
+        <p>Demo testimonials shown for layout.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card quote"><p>"Calm atmosphere and very attentive facial care. Booking my slot online was quick and free, and made my visit effortless."</p><strong>Client</strong></div>
+        <div class="card quote"><p>"Loved how natural my bridal look felt. Everything was hygienic, punctual, and thoughtfully organized."</p><strong>Client</strong></div>
+        <div class="card quote"><p>"Clean salon, transparent service list, and zero waiting time when I arrived for my haircut and manicure."</p><strong>Client</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Beauty Services (all services) -->
+  <section id="services">
+    <div class="container">
+      <div class="page-title">
+        <div class="eyebrow">Our Services</div>
+        <h1 style="font-size:40px; margin-top:8px;">Our Beauty Services</h1>
+        <p class="muted" style="margin-top:12px; max-width:680px;">Explore our carefully selected beauty and personal care services. Book any service online for free. No payment needed.</p>
+      </div>
+      <div class="grid-3" id="servicesGrid" style="margin-top:40px;"></div>
+      <p class="muted" style="margin-top:24px; font-size:13px;">*Placeholder pricing shown for layout demonstration; final rates are managed by the parlour owner.</p>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="alt">
+    <div class="container" style="text-align:center;">
+      <h2>Ready for Your Beauty Experience?</h2>
+      <p class="muted" style="margin:14px auto 28px; max-width:560px;">Pick your service, choose a date and time, and submit your booking for free.</p>
+      <a href="#booking" class="btn">Book Appointment</a>
+    </div>
+  </section>
+
+  <!-- Appointment Booking -->
+  <section id="booking">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Appointment Booking</div>
+        <h2 style="margin-top:8px;">Book Your Appointment</h2>
+        <p>Choose a service, enter your details, pick a date and time, and submit. Booking is free.</p>
+      </div>
+
+      <div class="steps" id="stepBar">
+        <span class="active" data-step="1">1. Details</span>
+        <span data-step="2">2. Confirmed</span>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Step 1: service + details -->
+        <div>
+          <h3 style="margin-bottom:14px;">Select a Beauty Service</h3>
+          <div class="service-picker" id="servicePicker"></div>
+        </div>
+
+        <div class="panel" id="bookingStep">
+          <form id="bookingForm" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" autocomplete="tel" placeholder="+91" required />
+            </div>
+            <div class="field">
+              <label for="address">Address</label>
+              <input id="address" type="text" autocomplete="street-address" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Appointment Date</label>
+                <input id="date" type="date" required />
+              </div>
+              <div class="field">
+                <label for="time">Appointment Time</label>
+                <input id="time" type="time" step="900" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="service">Selected Beauty Service</label>
+              <select id="service" required></select>
+            </div>
+            <button type="submit" class="btn" id="continueBtn" style="width:100%;">Submit Booking</button>
+            <div class="notice" id="bookingNotice" role="status"></div>
+          </form>
+
+          <!-- Confirmation -->
+          <div id="confirmedStep" class="hidden">
+            <h3 style="color:var(--ok);">Appointment Confirmed</h3>
+            <p style="margin-top:10px;" id="confirmedText"></p>
+            <button type="button" class="btn" id="newBookingBtn" style="margin-top:20px;">Book another appointment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="alt">
+    <div class="container split">
+      <div>
+        <h2>Contact Us</h2>
+        <p>Visit us or reach out to book your next treatment.</p>
+      </div>
+      <div class="panel">
+        <p><strong>Visit &amp; Contact</strong></p>
+        <p class="muted" style="margin-top:8px;">[Business Address Placeholder, City, State]</p>
+        <p class="muted">[+91 XXXXX XXXXX]</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="public">
+  <div class="container">
+    <div class="grid-3">
+      <div>
+        <h3>Roja Beauty Parlour</h3>
+        <p style="font-size:14px; color:#d8cdc9;">Personalized beauty, skincare, and bridal artistry in a serene, welcoming space.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Popular Services</h3>
+        <ul>
+          <li>Hair Cut &amp; Styling</li>
+          <li>Facial &amp; Skin Care</li>
+          <li>Bridal Makeup</li>
+          <li>Manicure &amp; Pedicure</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; <span id="year"></span> Roja Beauty Parlour. All rights reserved. &middot; <a href="#owner" style="color:#bfb3af;">Owner login</a></div>
+  </div>
+</footer>
+
+<!-- ===================== PRIVATE OWNER DASHBOARD ===================== -->
+<section id="owner-section">
+  <div class="container">
+    <div id="ownerLogin" class="login-box panel">
+      <h2 style="font-size:28px;">Owner Dashboard</h2>
+      <p class="muted" style="margin:10px 0 20px; font-size:14px;">Private area. Enter the owner access code to view bookings.</p>
+      <div class="field">
+        <label for="ownerToken">Owner access code</label>
+        <input id="ownerToken" type="password" autocomplete="current-password" />
+      </div>
+      <button class="btn" id="ownerLoginBtn" style="width:100%;">Sign in</button>
+      <div class="notice" id="ownerLoginNotice"></div>
+      <p style="margin-top:16px;"><a href="#home" class="muted" style="font-size:13px;">&larr; Back to website</a></p>
+    </div>
+
+    <div id="ownerHome" class="hidden">
+      <div class="owner-toolbar" style="margin-top:32px;">
+        <div>
+          <div class="eyebrow">Roja Beauty Parlour</div>
+          <h2 style="font-size:28px;">Booking Records</h2>
+        </div>
+        <div class="filters" id="ownerFilters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="upcoming">Upcoming</button>
+          <button data-filter="pending">Pending</button>
+          <button data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="statTotal">0</strong><span>Total bookings</span></div>
+        <div class="stat"><strong id="statUpcoming">0</strong><span>Upcoming</span></div>
+        <div class="stat"><strong id="statPending">0</strong><span>Pending</span></div>
+        <div class="stat"><strong id="statCompleted">0</strong><span>Completed</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Time</th><th>Customer</th><th>Phone</th><th>Address</th>
+              <th>Service</th><th>Price</th><th>Status</th><th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="ownerRows"></tbody>
+        </table>
+      </div>
+      <div class="notice" id="ownerNotice"></div>
+      <p style="margin-top:20px;"><button class="btn btn-outline" id="ownerLogoutBtn">Sign out</button></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------- Configuration ----------
+  // Deployed Apps Script web app URL (Code.gs). Credentials live only in Apps Script Script Properties.
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyED9PlAIphc7JeWLVocMI96peEfFowfQ2JTJ_SuLjxz1BkUAIZyybmUWRs9YWro_8hQg/exec';
+
+  const SERVICES = [
+    { name: 'Hair Cut', price: 400, mins: 45, desc: 'Tailored layers, trims, and shaping designed for effortless everyday volume.' },
+    { name: 'Hair Styling', price: 800, mins: 60, desc: 'Soft curls, blow-dry polish, and festive buns crafted for special occasions.' },
+    { name: 'Hair Coloring', price: 2500, mins: 120, desc: 'Root touch-ups, global shades, and soft highlights with conditioning care.' },
+    { name: 'Hair Spa', price: 1100, mins: 60, desc: 'Nourishing scalp massage, steam infusion, and deep-repair hair mask.' },
+    { name: 'Facial', price: 1200, mins: 60, desc: 'Botanical cleansing, exfoliation, and calming massage for radiant skin.' },
+    { name: 'Cleanup', price: 650, mins: 35, desc: 'Gentle pore-refining cleanse and hydration boost for refreshed skin.' },
+    { name: 'Skin Care', price: 1500, mins: 60, desc: 'Targeted de-tan, brightening, and barrier-soothing skin rituals.' },
+    { name: 'Bridal Makeup', price: 15000, mins: 180, desc: 'Complete bridal look with skin prep, HD finish, hair styling, and draping.' },
+    { name: 'Party Makeup', price: 3500, mins: 90, desc: 'Soft-glam evening or festive makeup tailored to your outfit and lighting.' },
+    { name: 'Manicure', price: 500, mins: 40, desc: 'Warm soak, cuticle grooming, hand massage, and glossy polish.' },
+    { name: 'Pedicure', price: 700, mins: 50, desc: 'Soothing floral foot bath, exfoliation, massage, and nail care.' },
+    { name: 'Waxing', price: 600, mins: 30, desc: 'Hygienic, gentle waxing with soothing post-treatment aloe lotion.' },
+    { name: 'Threading', price: 100, mins: 15, desc: 'Clean eyebrow shaping and upper-lip threading with calming gel.' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+  let ownerToken = '';  // held in memory only, never stored in the page source
+
+  // ---------- Render services ----------
+  function serviceCard(s) {
+    return `<article class="card">
+      <div class="service-img">${s.name}</div>
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; gap:12px;">
+          <h3>${s.name}</h3><span class="price">${fmt(s.price)}*</span>
+        </div>
+        <p>${s.desc}</p>
+      </div>
+      <div class="card-foot">
+        <span>Est. ${s.mins} mins</span>
+        <a href="#booking" class="btn" data-pick="${s.name}" style="padding:8px 16px; font-size:14px;">Book Now</a>
+      </div>
+    </article>`;
+  }
+  $('servicesGrid').innerHTML = SERVICES.map(serviceCard).join('');
+  $('featuredGrid').innerHTML = SERVICES.filter(s => ['Hair Cut','Facial','Bridal Makeup','Manicure','Pedicure','Hair Styling'].includes(s.name)).slice(0, 6).map(serviceCard).join('');
+
+  // Service picker inside booking section (name, image, description, price)
+  $('servicePicker').innerHTML = SERVICES.map((s, i) => `
+    <label class="service-option" data-idx="${i}">
+      <input type="radio" name="svc" value="${s.name}" ${i === 0 ? 'checked' : ''} />
+      <div class="thumb" aria-hidden="true"></div>
+      <div>
+        <strong>${s.name} &middot; ${fmt(s.price)}*</strong>
+        <small>${s.desc}</small>
+      </div>
+    </label>`).join('');
+  $('service').innerHTML = SERVICES.map(s => `<option value="${s.name}">${s.name} (${fmt(s.price)})</option>`).join('');
+
+  function syncPickerToSelect() {
+    const chosen = document.querySelector('input[name="svc"]:checked');
+    if (chosen) $('service').value = chosen.value;
+    document.querySelectorAll('.service-option').forEach(l => l.classList.toggle('selected', l.querySelector('input').checked));
+  }
+  document.querySelectorAll('input[name="svc"]').forEach(r => r.addEventListener('change', syncPickerToSelect));
+  $('service').addEventListener('change', () => {
+    const r = document.querySelector(`input[name="svc"][value="${$('service').value}"]`);
+    if (r) r.checked = true;
+    syncPickerToSelect();
+  });
+  syncPickerToSelect();
+
+  // Pre-select from "Book Now" buttons
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-pick]');
+    if (!btn) return;
+    const r = document.querySelector(`input[name="svc"][value="${btn.dataset.pick}"]`);
+    if (r) { r.checked = true; syncPickerToSelect(); }
+  });
+
+  // ---------- Helpers ----------
+  function setNotice(el, text, type) {
+    el.textContent = text;
+    el.className = 'notice' + (type ? ' ' + type : '');
+  }
+  function setStep(n) {
+    document.querySelectorAll('#stepBar span').forEach(s => s.classList.toggle('active', Number(s.dataset.step) === n));
+    $('bookingForm').classList.toggle('hidden', n !== 1);
+    $('confirmedStep').classList.toggle('hidden', n !== 2);
+  }
+  // Calls the Apps Script web app with a normal (CORS) GET so the JSON reply can be read.
+  async function callScript(params) {
+    const url = SCRIPT_URL + '?' + new URLSearchParams(params);
+    const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+    return res.json();
+  }
+  function validDate(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }
+
+  // ---------- Booking submit (free, no payment) ----------
+  $('bookingForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('name').value.trim();
+    const phone = $('phone').value.trim();
+    const address = $('address').value.trim();
+    const date = $('date').value;
+    const time = $('time').value;
+    const service = $('service').value;
+    const svc = SERVICES.find(s => s.name === service);
+
+    if (!name || !phone || !address || !date || !time || !service) {
+      setNotice($('bookingNotice'), 'Please fill in all fields.', 'error');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      setNotice($('bookingNotice'), 'Please enter a valid phone number.', 'error');
+      return;
+    }
+
+    $('continueBtn').disabled = true;
+    setNotice($('bookingNotice'), 'Submitting your booking…');
+    try {
+      const params = new URLSearchParams({
+        action: 'book',
+        name, phone, address, service,
+        price: svc.price,
+        date, time
+      });
+      const res = await fetch(SCRIPT_URL + '?' + params.toString());
+      const data = await res.json();
+      if (data.success === true) {
+        $('confirmedText').textContent =
+          `${service} on ${date} at ${time} is confirmed. Thank you, ${name}.`;
+        $('bookingForm').reset();
+        setNotice($('bookingNotice'), '');
+        setStep(2);
+      } else {
+        setNotice($('bookingNotice'), data.message || 'Booking could not be completed.', 'error');
+      }
+    } catch (err) {
+      setNotice($('bookingNotice'), 'We could not submit your booking. Please try again.', 'error');
+    } finally {
+      $('continueBtn').disabled = false;
+    }
+  });
+
+  $('newBookingBtn').addEventListener('click', () => {
+    $('bookingForm').reset();
+    setNotice($('bookingNotice'), '');
+    setStep(1);
+  });
+
+  // ---------- Owner dashboard ----------
+  let bookings = [];
+  let activeFilter = 'all';
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+
+  function classify(b) {
+    if (b.appointmentStatus === 'Completed') return 'completed';
+    if (b.appointmentStatus === 'Cancelled') return 'cancelled';
+    return b.date >= todayStr() ? 'upcoming' : 'pending';
+  }
+
+  function renderOwner() {
+    const list = bookings.filter(b => activeFilter === 'all' || classify(b) === activeFilter);
+    list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    $('ownerRows').innerHTML = list.map(b => `
+      <tr>
+        <td>${b.date}</td><td>${b.time}</td><td>${escapeHtml(b.name)}</td>
+        <td>${escapeHtml(b.phone)}</td><td>${escapeHtml(b.address)}</td>
+        <td>${escapeHtml(b.service)}</td><td>${fmt(b.price)}</td>
+        <td>${escapeHtml(b.appointmentStatus)}</td>
+        <td>
+          <select data-row="${b.row}">
+            ${['Confirmed','Completed','Cancelled'].map(s => `<option ${s === b.appointmentStatus ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </td>
+      </tr>`).join('') || '<tr><td colspan="10" class="muted">No bookings to show.</td></tr>';
+
+    $('statTotal').textContent = bookings.length;
+    $('statUpcoming').textContent = bookings.filter(b => classify(b) === 'upcoming').length;
+    $('statPending').textContent = bookings.filter(b => classify(b) === 'pending').length;
+    $('statCompleted').textContent = bookings.filter(b => classify(b) === 'completed').length;
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  async function loadBookings() {
+    setNotice($('ownerNotice'), 'Loading bookings…');
+    const data = await callScript({ action: 'list', token: ownerToken });
+    if (!data.success) throw new Error(data.message || 'Unauthorized');
+    bookings = data.bookings;
+    setNotice($('ownerNotice'), '');
+    renderOwner();
+  }
+
+  $('ownerLoginBtn').addEventListener('click', async () => {
+    ownerToken = $('ownerToken').value;
+    setNotice($('ownerLoginNotice'), 'Signing in…');
+    try {
+      await loadBookings();
+      $('ownerLogin').classList.add('hidden');
+      $('ownerHome').classList.remove('hidden');
+      $('ownerToken').value = '';
+    } catch (err) {
+      ownerToken = '';
+      setNotice($('ownerLoginNotice'), 'Access denied. Check the owner access code.', 'error');
+    }
+  });
+
+  $('ownerLogoutBtn').addEventListener('click', () => {
+    ownerToken = '';
+    bookings = [];
+    $('ownerHome').classList.add('hidden');
+    $('ownerLogin').classList.remove('hidden');
+    location.hash = '#home';
+  });
+
+  $('ownerFilters').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('#ownerFilters button').forEach(b => b.classList.toggle('active', b === btn));
+    renderOwner();
+  });
+
+  $('ownerRows').addEventListener('change', async e => {
+    const sel = e.target.closest('select[data-row]');
+    if (!sel) return;
+    setNotice($('ownerNotice'), 'Updating status…');
+    try {
+      const data = await callScript({ action: 'updatestatus', token: ownerToken, row: sel.dataset.row, status: sel.value });
+      if (!data.success) throw new Error(data.message);
+      const b = bookings.find(x => String(x.row) === sel.dataset.row);
+      if (b) b.appointmentStatus = sel.value;
+      setNotice($('ownerNotice'), 'Status updated.', 'ok');
+      renderOwner();
+    } catch (err) {
+      setNotice($('ownerNotice'), 'Could not update status. Please try again.', 'error');
+    }
+  });
+
+  // ---------- Routing: owner view only at #owner ----------
+  function applyRoute() {
+    document.body.classList.toggle('owner-mode', location.hash === '#owner');
+    if (location.hash === '#owner') window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', applyRoute);
+  applyRoute();
+
+  // Mobile menu
+  $('menuToggle').addEventListener('click', () => $('navLinks').classList.toggle('open'));
+  $('navLinks').addEventListener('click', e => { if (e.target.tagName === 'A') $('navLinks').classList.remove('open'); });
+
+  $('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
